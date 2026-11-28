@@ -20,6 +20,7 @@ int main(int argc, char *argv[]) {
             putchar(c);
     
         
+        fclose(file);
         if (i != argc - 1)
             printf("\n");
     }

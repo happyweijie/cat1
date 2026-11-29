@@ -44,10 +44,6 @@ void cat(const char *path) {
 }
 
 void walkcat(const char *path) {
-    // skip any hidden files/directories
-    if (is_ignore(path))
-        return;
-
     // get file metadata
     struct stat path_stat;
     if (stat(path, &path_stat)) {
@@ -61,6 +57,10 @@ void walkcat(const char *path) {
         cat(path);
         return;
     }
+
+    // skip hidden directories
+    if (is_ignore(path))
+        return;
 
     // recursively walk down files and subdirectories
     // in the directory

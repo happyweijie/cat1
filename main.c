@@ -5,9 +5,11 @@
 #include <dirent.h>
 
 #define BUFFER_SIZE 1024
+#define PATH_HEADER_WIDTH 80
 
 void cat(const char *path);
 void walkcat(const char *path);
+void print_filename(const char *path);
 bool is_ignore(const char *path);
 
 int main(int argc, char *argv[]) {
@@ -31,7 +33,7 @@ void cat(const char *path) {
         return;
     }
     
-    printf("================= %s =================\n", path);
+    print_filename(path);
 
     char buffers[BUFFER_SIZE];
     size_t nitems;
@@ -90,6 +92,38 @@ void walkcat(const char *path) {
     }
 
     closedir(dir);
+}
+
+//=============== Helper Methods ====================
+
+/**
+ * Print filename padded with '=' to make it look prettier.
+ */
+void print_filename(const char *path) {
+    size_t path_len = strlen(path);
+    size_t content_len = path_len + 2; // spaces around the filename
+
+    // print long paths with fixed padding
+    if (path_len >= PATH_HEADER_WIDTH) { 
+        printf("=== %s ===\n", path);
+        return;
+    }
+    
+    // print padded filename
+    size_t left = (PATH_HEADER_WIDTH - content_len) / 2;
+    size_t right = PATH_HEADER_WIDTH - content_len - left;
+
+    for (size_t i = 0; i < left; i++) {
+        putchar('=');
+    }
+
+    printf(" %s ", path);
+
+    for (size_t i = 0; i < right; i++) {
+        putchar('=');
+    }
+
+    putchar('\n');
 }
 
 bool is_ignore(const char *path) {

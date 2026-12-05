@@ -2,14 +2,14 @@
 
 Improved `cat` command which prints each file name and contents of directories/subdirectories.
 
-```bash
+```console
 ~/$ cc main.c
 
 ~/$ ./a.out hello.py hello.cpp
-================= hello.py =================
+=================================== hello.py ===================================
 print("hello")
 
-================= hello.cpp =================
+================================== hello.cpp ===================================
 import std;
 
 int main() {
@@ -17,15 +17,15 @@ int main() {
 }
 
 ~/$ ./a.out test_data # print directories/subdirectories
-================= test_data/1.in =================
+================================ test_data/1.in ================================
 1 2 3 4
 
-================= test_data/hello.py =================
+============================== test_data/hello.py ==============================
 print("hello")
 
-================= test_data/2.out =================
+=============================== test_data/2.out ================================
 foo bar baz
 
-================= test_data/abc/hi.txt =================
+============================= test_data/abc/hi.txt =============================
 hi everyone!
 ```
